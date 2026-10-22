@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Services</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header-top">
+      <div class="logo">🎵 Gatas World</div>
+      <div class="nav-buttons">
+        <button onclick="navigateTo('index.html')">Explore</button>
+        <button onclick="navigateTo('upcoming-events.html')">Events</button>
+        <button onclick="navigateTo('dashboard.html')">Dashboard</button>
+        <button onclick="navigateTo('ticket.html')">My Tickets</button>
+        <button onclick="navigateTo('services.html')">Services</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1 style="margin-bottom: 30px">Our Services</h1>
+
+      <!-- Services Grid -->
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 25px;
+        "
+      >
+        <!-- Ticket Booking -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-ticket-alt"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">Ticket Booking</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            Easy and secure ticket booking for all events with multiple payment
+            options.
+          </p>
+        </div>
+
+        <!-- Event Management -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-calendar-check"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">Event Management</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            Complete event management tools for organizers to create and manage
+            events.
+          </p>
+        </div>
+
+        <!-- Real-time Analytics -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-chart-line"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">Real-time Analytics</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            Track ticket sales, attendance, and revenue with detailed analytics.
+          </p>
+        </div>
+
+        <!-- Secure Payments -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-lock"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">Secure Payments</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            SSL encrypted payment processing for safe transactions.
+          </p>
+        </div>
+
+        <!-- Customer Support -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-headset"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">24/7 Support</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            Round-the-clock customer support to help you anytime.
+          </p>
+        </div>
+
+        <!-- Marketing Tools -->
+        <div
+          style="
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+          "
+        >
+          <i
+            class="fas fa-bullhorn"
+            style="
+              font-size: 40px;
+              color: var(--primary-color);
+              margin-bottom: 15px;
+            "
+          ></i>
+          <h3 style="margin: 15px 0">Marketing Tools</h3>
+          <p style="color: var(--text-gray); font-size: 14px">
+            Built-in marketing features to promote your events.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div
+        style="
+          background: linear-gradient(
+            135deg,
+            var(--primary-color) 0%,
+            var(--secondary-color) 100%
+          );
+          color: white;
+          padding: 50px;
+          border-radius: 10px;
+          text-align: center;
+          margin-top: 50px;
+        "
+      >
+        <h2 style="margin-bottom: 20px">Ready to Get Started?</h2>
+        <p style="margin-bottom: 25px; font-size: 16px">
+          Join thousands of event organizers who trust Gatas World
+        </p>
+        <button
+          class="btn-book"
+          style="
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 700;
+          "
+          onclick="navigateTo('dashboard.html')"
+        >
+          Create Your First Event
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div
+      style="
+        display: flex;
+        justify-content: space-around;
+        padding: 20px;
+        background-color: var(--card-bg);
+        margin-top: 30px;
+      "
+    >
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('index.html')"
+      >
+        <i class="fas fa-compass" style="font-size: 20px"></i>
+        <p>EXPLORE</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('upcoming-events.html')"
+      >
+        <i class="fas fa-ticket" style="font-size: 20px"></i>
+        <p>TICKETS</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('dashboard.html')"
+      >
+        <i class="fas fa-chart-bar" style="font-size: 20px"></i>
+        <p>DASHBOARD</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('ticket.html')"
+      >
+        <i class="fas fa-user-circle" style="font-size: 20px"></i>
+        <p>PROFILE</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

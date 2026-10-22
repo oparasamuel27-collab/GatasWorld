@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Events</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header-top">
+      <div class="logo">🎵 Gatas World</div>
+      <div class="nav-buttons">
+        <button onclick="navigateTo('index.html')">Explore</button>
+        <button onclick="navigateTo('upcoming-events.html')">Events</button>
+        <button onclick="navigateTo('dashboard.html')">Dashboard</button>
+        <button onclick="navigateTo('ticket.html')">My Tickets</button>
+        <button onclick="navigateTo('services.html')">Services</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header with tabs -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 30px;
+        "
+      >
+        <div>
+          <button
+            class="filter-btn active"
+            style="background-color: var(--primary-color); color: white"
+          >
+            Upcoming
+          </button>
+          <button
+            class="filter-btn"
+            onclick="showPastEvents()"
+            style="margin-left: 10px"
+          >
+            Past Events
+          </button>
+        </div>
+      </div>
+
+      <!-- Event List -->
+      <div
+        id="eventsListContainer"
+        style="display: flex; flex-direction: column; gap: 20px"
+      >
+        <!-- Events will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div
+      style="
+        display: flex;
+        justify-content: space-around;
+        padding: 20px;
+        background-color: var(--card-bg);
+        margin-top: 30px;
+      "
+    >
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('index.html')"
+      >
+        <i class="fas fa-compass" style="font-size: 20px"></i>
+        <p>EXPLORE</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('upcoming-events.html')"
+      >
+        <i
+          class="fas fa-ticket"
+          style="font-size: 20px; color: var(--primary-color)"
+        ></i>
+        <p>TICKETS</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('dashboard.html')"
+      >
+        <i class="fas fa-chart-bar" style="font-size: 20px"></i>
+        <p>DASHBOARD</p>
+      </div>
+      <div
+        style="text-align: center; cursor: pointer"
+        onclick="navigateTo('ticket.html')"
+      >
+        <i class="fas fa-user-circle" style="font-size: 20px"></i>
+        <p>PROFILE</p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
