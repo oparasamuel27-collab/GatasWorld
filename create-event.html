@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Create Event</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="create-event-page">
+    <header class="create-event-header">
+      <button type="button" class="create-close" aria-label="Close" onclick="navigateTo('dashboard.html')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h1>Gatas World</h1>
+      <span class="create-draft-label">Draft</span>
+      <button type="button" class="create-avatar" aria-label="Organizer profile" onclick="navigateTo('dashboard.html')">
+        <img src="img/images.jpg" alt="Organizer profile" />
+      </button>
+    </header>
+
+    <main class="create-event-content">
+      <nav class="create-steps" aria-label="Event creation steps">
+        <div class="create-step is-current"><span>1</span><small>INFO</small></div>
+        <i class="create-step-line is-muted"></i>
+        <div class="create-step"><span>2</span><small>TICKETS</small></div>
+        <i class="create-step-line is-muted"></i>
+        <div class="create-step"><span>3</span><small>MEDIA</small></div>
+        <i class="create-step-line is-muted"></i>
+        <div class="create-step"><span>4</span><small>REVIEW</small></div>
+      </nav>
+
+      <section class="create-event-intro">
+        <h2>Create a New Event</h2>
+        <p>Share the essential details and start building your event.</p>
+      </section>
+
+      <form class="create-event-form" id="createEventForm" onsubmit="continueEventCreation(event)">
+        <label for="createEventName">Event Name</label>
+        <input id="createEventName" name="eventName" type="text" placeholder="e.g. Summer Groove Festival" required />
+
+        <label for="createEventCategory">Event Category</label>
+        <select id="createEventCategory" name="eventCategory" required>
+          <option value="" disabled selected>Select a category</option>
+          <option value="concert">Concert</option>
+          <option value="festival">Festival</option>
+          <option value="workshop">Workshop</option>
+          <option value="premium">Premium</option>
+        </select>
+
+        <div class="create-event-date-row">
+          <div>
+            <label for="createEventDate">Event Date</label>
+            <input id="createEventDate" name="eventDate" type="date" required />
+          </div>
+          <div>
+            <label for="createEventTime">Start Time</label>
+            <input id="createEventTime" name="eventTime" type="time" required />
+          </div>
+        </div>
+
+        <label for="createEventLocation">Venue &amp; Location</label>
+        <input id="createEventLocation" name="eventLocation" type="text" placeholder="Venue name, City" required />
+
+        <label for="createEventDescription">Event Description</label>
+        <textarea id="createEventDescription" name="eventDescription" rows="5" placeholder="Tell guests what makes your event special..." required></textarea>
+
+        <div class="create-event-form-note">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>You can add ticket tiers, event images, and more in the next steps.</span>
+        </div>
+
+        <button class="create-event-continue" type="submit">Continue to Ticket Tiers <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+    </main>
+
+    <footer class="create-event-footer">
+      <button type="button" class="create-back-button" onclick="navigateTo('dashboard.html')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <span>Step 1 of 4</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -41,12 +41,41 @@
         </button>
       </nav>
 
+      <section class="new-event-details" aria-labelledby="new-event-details-title">
+        <h2 id="new-event-details-title">Event Information</h2>
+        <p>Start with the details guests need to find your event.</p>
+        <form class="event-tier-form" id="newEventForm" onsubmit="saveEventDraft(event)">
+          <label for="eventName">Event Name</label>
+          <input id="eventName" name="eventName" type="text" placeholder="Summer Groove Festival" required />
+
+          <label for="eventDateInput">Event Date</label>
+          <input id="eventDateInput" name="eventDate" type="date" required />
+
+          <label for="eventTimeInput">Start Time</label>
+          <input id="eventTimeInput" name="eventTime" type="time" required />
+
+          <label for="eventLocationInput">Location</label>
+          <input id="eventLocationInput" name="eventLocation" type="text" placeholder="Venue, City" required />
+
+          <label for="eventCategory">Category</label>
+          <select id="eventCategory" name="eventCategory" required>
+            <option value="concert">Concert</option>
+            <option value="festival">Festival</option>
+            <option value="workshop">Workshop</option>
+            <option value="premium">Premium</option>
+          </select>
+
+          <label for="eventDescription">Event Description</label>
+          <textarea id="eventDescription" name="eventDescription" rows="3" placeholder="Tell guests what makes this event special..." required></textarea>
+        </form>
+      </section>
+
       <section class="tier-management" aria-labelledby="tier-management-title">
         <h2 id="tier-management-title">Ticket Tier Management</h2>
         <p>Define how your guests will experience the event.</p>
 
         <div class="event-tier-list" id="eventTierList">
-          <article class="event-tier-card">
+          <article class="event-tier-card" data-tier-name="General Admission" data-tier-price="15000" data-tier-quantity="250" data-tier-perks="Includes standard entry and access to all public zones.">
             <div class="event-tier-badge"><i class="fa-solid fa-certificate"></i> EARLY BIRD</div>
             <button type="button" class="event-tier-delete" aria-label="Remove General Admission tier" onclick="removeEventTier(this)">
               <i class="fa-solid fa-trash-can"></i>
@@ -103,13 +132,18 @@
         </button>
         <input id="galleryImageInput" class="visually-hidden" type="file" accept="image/*" multiple onchange="updateGalleryUpload(event)" />
       </section>
+
+      <section class="event-review-panel" id="eventReviewPanel" hidden aria-labelledby="event-review-title">
+        <h2 id="event-review-title">Review Your Event</h2>
+        <p id="eventReviewSummary"></p>
+      </section>
     </main>
 
     <button class="create-help-button" aria-label="Help" onclick="showCreateEventHelp()"><i class="fa-solid fa-question"></i></button>
 
     <footer class="create-event-footer">
       <button type="button" class="create-back-button" onclick="navigateTo('dashboard.html')"><i class="fa-solid fa-arrow-left"></i> Back</button>
-      <button type="button" class="create-continue-button" onclick="continueToEventReview()">Continue to Review <i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" class="create-continue-button" id="createEventContinueButton" onclick="continueToEventReview()">Continue to Review <i class="fa-solid fa-arrow-right"></i></button>
     </footer>
 
     <script src="app.js"></script>

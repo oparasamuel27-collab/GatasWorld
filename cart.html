@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Your Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="cart-page">
+    <header class="explore-topbar">
+      <button class="explore-menu" aria-label="Back to Explore" onclick="navigateTo('index.html')"><i class="fa-solid fa-arrow-left"></i></button>
+      <a class="explore-brand" href="index.html">Your Cart</a>
+      <button class="explore-avatar" aria-label="Open profile" onclick="navigateTo('dashboard.html')"><img src="img/images.jpg" alt="Profile" /></button>
+    </header>
+    <main class="cart-content">
+      <section class="cart-page-intro">
+        <p>Review your tickets before checkout.</p>
+      </section>
+      <section id="cartPageItems" class="cart-page-items" aria-live="polite"></section>
+      <section id="cartPageSummary" class="cart-page-summary">
+        <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div><span>Processing fees</span><strong id="cartFees">$0.00</strong></div>
+        <div class="cart-grand-total"><span>Total</span><strong id="cartGrandTotal">$0.00</strong></div>
+        <button id="checkoutButton" type="button" onclick="goToCheckout()">Continue to Billing <i class="fa-solid fa-arrow-right"></i></button>
+        <a href="index.html">Continue exploring events</a>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

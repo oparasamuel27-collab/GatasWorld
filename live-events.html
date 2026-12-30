@@ -23,9 +23,9 @@
       </div>
       <div class="nav-buttons">
         <button onclick="navigateTo('index.html')">Explore</button>
-        <button onclick="navigateTo('upcoming-events.html')">Events</button>
+        <button onclick="navigateTo('events.html')">Events</button>
         <button onclick="navigateTo('dashboard.html')">Dashboard</button>
-        <button onclick="navigateTo('ticket.html')">My Tickets</button>
+        <button onclick="navigateTo('upcoming-events.html')">My Tickets</button>
         <button onclick="navigateTo('services.html')">Services</button>
       </div>
       <div style="text-align: right">
@@ -51,6 +51,8 @@
       >
         <button
           class="filter-btn active"
+          id="liveUpcomingTab"
+          onclick="showLiveEvents('upcoming', this)"
           style="
             background: none;
             border: none;
@@ -69,7 +71,8 @@
             border-radius: 0;
             padding: 10px 0;
           "
-          onclick="showPastEvents()"
+          onclick="showLiveEvents('past', this)"
+          id="livePastTab"
         >
           Past Events
         </button>
@@ -117,7 +120,7 @@
       </div>
       <div
         style="text-align: center; cursor: pointer"
-        onclick="navigateTo('ticket.html')"
+        onclick="navigateTo('upcoming-events.html')"
       >
         <i class="fas fa-user-circle" style="font-size: 20px"></i>
         <p>PROFILE</p>

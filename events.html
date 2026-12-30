@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Discover Events</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="events-catalog-page">
+    <header class="explore-topbar">
+      <button class="explore-menu" aria-label="Explore" onclick="navigateTo('index.html')"><i class="fa-solid fa-arrow-left"></i></button>
+      <a class="explore-brand" href="index.html">Upcoming Events</a>
+      <button class="explore-cart-button" aria-label="Open cart" onclick="navigateTo('cart.html')"><i class="fa-solid fa-bag-shopping"></i><span id="cartCountBadge">0</span></button>
+      <button class="explore-avatar" aria-label="Profile" onclick="navigateTo('dashboard.html')"><img src="img/images.jpg" alt="Profile" /></button>
+    </header>
+    <main class="events-catalog-content">
+      <section class="catalog-intro"><h1>Find your next<br /><span>experience.</span></h1><p>Browse upcoming events and book your spot.</p></section>
+      <label class="explore-search"><i class="fa-solid fa-magnifying-glass"></i><input id="catalogSearch" type="search" placeholder="Search events, artists, venues..." oninput="renderEventCatalog()" /></label>
+      <nav class="catalog-filters" aria-label="Filter events">
+        <button class="is-active" onclick="setCatalogFilter('all', this)">All</button>
+        <button onclick="setCatalogFilter('concert', this)">Concerts</button>
+        <button onclick="setCatalogFilter('festival', this)">Festivals</button>
+        <button onclick="setCatalogFilter('workshop', this)">Workshops</button>
+        <button onclick="setCatalogFilter('premium', this)">Premium</button>
+      </nav>
+      <section id="eventCatalog" class="event-catalog-list" aria-live="polite"></section>
+    </main>
+    <nav class="explore-bottom-nav" aria-label="Main navigation">
+      <button onclick="navigateTo('index.html')"><i class="fa-solid fa-compass"></i><span>EXPLORE</span></button>
+      <button onclick="navigateTo('upcoming-events.html')"><i class="fa-solid fa-ticket"></i><span>MY TICKETS</span></button>
+      <button onclick="navigateTo('create-event.html')"><i class="fa-solid fa-circle-plus"></i><span>CREATE</span></button>
+      <button onclick="navigateTo('dashboard.html')"><i class="fa-solid fa-user"></i><span>PROFILE</span></button>
+    </nav>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Order Confirmed</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="order-confirmation-page">
+    <header class="explore-topbar">
+      <button class="explore-menu" aria-label="Explore" onclick="navigateTo('index.html')"><i class="fa-solid fa-arrow-left"></i></button>
+      <a class="explore-brand" href="index.html">Gatas World</a>
+      <button class="explore-avatar" aria-label="Profile" onclick="navigateTo('dashboard.html')"><img src="img/images.jpg" alt="Profile" /></button>
+    </header>
+    <main class="order-confirmation-content">
+      <section class="order-success-card">
+        <span class="order-success-icon"><i class="fa-solid fa-check"></i></span>
+        <p class="order-success-eyebrow">ORDER CONFIRMED</p>
+        <h1>You're all set!</h1>
+        <p class="order-success-copy">Your demo tickets are ready. A confirmation summary is shown below.</p>
+        <div class="order-receipt" id="orderReceipt"></div>
+        <a class="order-wallet-link" href="upcoming-events.html">View My Tickets <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="order-explore-link" href="index.html">Continue exploring</a>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

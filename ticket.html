@@ -3,166 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gatas World - Buy Tickets</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
+    <title>Gatas World - Billing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="ticket-page">
+  <body class="ticket-page billing-page">
     <header class="ticket-header">
-      <button class="ticket-back" aria-label="Go back" onclick="history.back()">
-        <i class="fa-solid fa-arrow-left"></i>
-      </button>
-      <span class="ticket-brand">Gatas World</span>
-      <button class="ticket-profile" aria-label="Profile" onclick="navigateTo('dashboard.html')">
-        <img src="img/images.jpg" alt="Profile" />
-      </button>
+      <button class="ticket-back" aria-label="Back to cart" onclick="navigateTo('cart.html')"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="ticket-brand">Billing Details</span>
+      <button class="ticket-profile" aria-label="Profile" onclick="navigateTo('dashboard.html')"><img src="img/images.jpg" alt="Profile" /></button>
     </header>
-
     <main class="ticket-content">
       <nav class="checkout-progress" aria-label="Checkout steps">
-        <div class="checkout-step is-complete">
-          <span>1</span>
-          <small>TICKETS</small>
-        </div>
+        <div class="checkout-step is-complete"><span><i class="fa-solid fa-check"></i></span><small>CART</small></div>
         <i class="checkout-progress-line"></i>
-        <div class="checkout-step is-current">
-          <span>2</span>
-          <small>PAYMENT</small>
-        </div>
+        <div class="checkout-step is-current"><span>2</span><small>BILLING</small></div>
         <i class="checkout-progress-line is-muted"></i>
-        <div class="checkout-step is-pending">
-          <span>3</span>
-          <small>CONFIRM</small>
-        </div>
+        <div class="checkout-step is-pending"><span>3</span><small>CONFIRM</small></div>
       </nav>
 
       <section class="ticket-intro">
-        <h1>Select Your Experience</h1>
-        <p>Choose the ticket that moves with you.</p>
+        <h1>Billing &amp; Payment</h1>
+        <p>Enter your contact details and choose how to pay.</p>
       </section>
 
-      <section class="ticket-options" aria-label="Available tickets">
-        <article class="ticket-option ticket-option-limited">
-          <div class="ticket-option-top">
-            <span class="ticket-badge badge-limited">LIMITED</span>
-            <p class="ticket-price"><span>$45</span><small>PER ENTRY</small></p>
-          </div>
-          <h2>Early Bird</h2>
-          <p class="ticket-description">Access to the main arena and commemorative digital badge.</p>
-          <div class="ticket-option-bottom">
-            <div class="add-to-cart ticket-quantity" data-ticket="Early Bird" data-price="45">
-              <button type="button" aria-label="Remove one Early Bird ticket" onclick="changeQty('Early Bird', 45, -1, event)">
-                <i class="fa-solid fa-minus"></i>
-              </button>
-              <span class="qty">0</span>
-              <button type="button" aria-label="Add one Early Bird ticket" onclick="changeQty('Early Bird', 45, 1, event)">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-            <span class="ticket-availability is-limited">12 LEFT</span>
-          </div>
-        </article>
-
-        <article class="ticket-option ticket-option-popular">
-          <div class="ticket-option-top">
-            <span class="ticket-badge badge-popular">MOST POPULAR</span>
-            <p class="ticket-price"><span>$120</span><small>PER ENTRY</small></p>
-          </div>
-          <h2>VIP Experience</h2>
-          <p class="ticket-description">Priority entry, backstage lounge access, and premium cocktails.</p>
-          <div class="ticket-option-bottom">
-            <div class="add-to-cart ticket-quantity" data-ticket="VIP Experience" data-price="120">
-              <button type="button" aria-label="Remove one VIP Experience ticket" onclick="changeQty('VIP Experience', 120, -1, event)">
-                <i class="fa-solid fa-minus"></i>
-              </button>
-              <span class="qty">0</span>
-              <button type="button" aria-label="Add one VIP Experience ticket" onclick="changeQty('VIP Experience', 120, 1, event)">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-            <span class="ticket-availability">AVAILABLE</span>
-          </div>
-        </article>
-
-        <article class="ticket-option ticket-option-standard">
-          <div class="ticket-option-top">
-            <span class="ticket-badge badge-standard">STANDARD</span>
-            <p class="ticket-price"><span>$75</span><small>PER ENTRY</small></p>
-          </div>
-          <h2>General Admission</h2>
-          <p class="ticket-description">Full access to the festival grounds and public workshops.</p>
-          <div class="ticket-option-bottom">
-            <div class="add-to-cart ticket-quantity" data-ticket="General Admission" data-price="75">
-              <button type="button" aria-label="Remove one General Admission ticket" onclick="changeQty('General Admission', 75, -1, event)">
-                <i class="fa-solid fa-minus"></i>
-              </button>
-              <span class="qty">0</span>
-              <button type="button" aria-label="Add one General Admission ticket" onclick="changeQty('General Admission', 75, 1, event)">
-                <i class="fa-solid fa-plus"></i>
-              </button>
-            </div>
-            <span class="ticket-availability">AVAILABLE</span>
-          </div>
-        </article>
+      <section class="billing-contact-form" aria-label="Contact information">
+        <label for="billingName">Full name</label>
+        <input id="billingName" type="text" autocomplete="name" placeholder="Name on your ticket" required />
+        <label for="billingEmail">Email address</label>
+        <input id="billingEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <label for="billingPhone">Phone number</label>
+        <input id="billingPhone" type="tel" autocomplete="tel" placeholder="For ticket updates" required />
       </section>
 
       <section class="ticket-payment-section" aria-labelledby="payment-title">
         <h2 id="payment-title">Payment Method</h2>
         <div class="ticket-payment-options">
-          <button type="button" class="credit is-selected" onclick="selectPayment('credit', this)">
-            <i class="fa-solid fa-credit-card"></i>
-            <span>Credit Card</span>
-          </button>
-          <button type="button" class="mobile" onclick="selectPayment('mobile', this)">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <span>Mobile Money</span>
-          </button>
+          <button type="button" class="credit is-selected" onclick="selectPayment('credit', this)"><i class="fa-solid fa-credit-card"></i><span>Credit Card</span></button>
+          <button type="button" class="mobile" onclick="selectPayment('mobile', this)"><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile Money</span></button>
         </div>
-
-        <div class="ticket-card-form">
+        <div class="ticket-card-form" id="cardPaymentFields">
           <div class="ticket-form-field ticket-card-number">
             <label for="card-no">CARD NUMBER</label>
-            <div class="ticket-input-wrap">
-              <i class="fa-solid fa-lock"></i>
-              <input id="card-no" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="**** **** **** 4242" />
-            </div>
+            <div class="ticket-input-wrap"><i class="fa-solid fa-lock"></i><input id="card-no" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" /></div>
           </div>
           <div class="ticket-card-details">
-            <div class="ticket-form-field">
-              <label for="expiry">EXPIRY</label>
-              <input id="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" />
-            </div>
-            <div class="ticket-form-field">
-              <label for="cvv">CVV</label>
-              <input id="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="***" />
-            </div>
+            <div class="ticket-form-field"><label for="expiry">EXPIRY</label><input id="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" /></div>
+            <div class="ticket-form-field"><label for="cvv">CVV</label><input id="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="***" /></div>
           </div>
+        </div>
+        <div class="ticket-card-form mobile-payment-fields" id="mobilePaymentFields" hidden>
+          <div class="ticket-form-field"><label for="mobileProvider">MOBILE MONEY PROVIDER</label>
+            <select id="mobileProvider"><option value="">Choose provider</option><option>MTN Mobile Money</option><option>Airtel Money</option><option>Vodafone Cash</option></select>
+          </div>
+          <div class="ticket-form-field"><label for="mobileNumber">WALLET PHONE NUMBER</label><input id="mobileNumber" type="tel" inputmode="tel" placeholder="Enter wallet number" /></div>
         </div>
       </section>
 
       <section class="ticket-order-summary" aria-label="Order summary">
-        <div id="cartItems" class="ticket-cart-items">
-          <!-- Cart items are rendered from the saved cart by app.js -->
-        </div>
-        <div class="cart-total ticket-cart-total">
-          <span>Total</span>
-          <span id="totalPrice">$0.00</span>
-        </div>
-        <p class="ticket-security-note"><i class="fa-solid fa-shield-halved"></i> FULLY ENCRYPTED &amp; SECURE CHECKOUT</p>
+        <h2>Order Summary</h2>
+        <div id="cartItems" class="ticket-cart-items"></div>
+        <div class="cart-total ticket-cart-total"><span>Total</span><span id="totalPrice">$0.00</span></div>
+        <p class="ticket-security-note"><i class="fa-solid fa-shield-halved"></i> DEMO CHECKOUT · NO REAL PAYMENT IS TAKEN</p>
       </section>
     </main>
-
     <footer class="ticket-confirmation">
-      <button type="button" onclick="confirmPurchase()">Confirm Purchase <i class="fa-solid fa-chevron-right"></i></button>
-      <p>By clicking, you agree to Gatas World's Terms of Celebration.</p>
+      <button type="button" onclick="confirmPurchase()">Place Demo Order <i class="fa-solid fa-chevron-right"></i></button>
+      <p>Payment is simulated for this demonstration.</p>
     </footer>
-
     <script src="app.js"></script>
   </body>
 </html>

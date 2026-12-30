@@ -1,6 +1,6 @@
 # Gatas World - Event Ticketing Platform 🎵
 
-A modern, fully functional event ticketing platform built with HTML, CSS, and JavaScript.
+A client-side event ticketing demo built with HTML, CSS, and JavaScript. Cart, event drafts, published demo events, and simulated orders are stored in the browser's local storage; no real payment is processed.
 
 ## 🎯 Features
 
@@ -14,12 +14,11 @@ A modern, fully functional event ticketing platform built with HTML, CSS, and Ja
 
 ### 2. **Ticket Purchase System**
 
-- Browse and select ticket tiers (Early Bird, VIP, General Admission)
-- Adjust ticket quantities with +/- buttons
+- Add event tickets to a persistent cart
+- Change quantities and remove items before billing
 - Multiple payment methods (Credit Card, Mobile Money)
-- Real-time order summary and total calculation
-- Secure payment validation
-- Order confirmation
+- Contact and payment-field validation for the demo flow
+- Order confirmation and a ticket wallet based on saved demo orders
 
 ### 3. **Event Management Dashboard**
 
@@ -51,10 +50,15 @@ A modern, fully functional event ticketing platform built with HTML, CSS, and Ja
 ticketting-site/
 ├── index.html           # Explore/Home page
 ├── dashboard.html       # Event manager dashboard
-├── ticket.html         # Ticket selection & payment
-├── upcoming-events.html # Event listing page
-├── live-events.html    # Live events view
+├── events.html         # Upcoming event catalog
+├── cart.html           # Shopping cart and quantity editing
+├── ticket.html         # Billing and simulated payment
+├── order-confirmation.html # Demo receipt
+├── upcoming-events.html # Purchased ticket wallet
+├── live-events.html    # Upcoming/past event listing
 ├── info.html           # Event detail page
+├── create-event.html   # Event details entry
+├── ticket-tier-management.html # Ticket tiers and event publishing
 ├── services.html       # Services page
 ├── style.css           # Complete styling
 ├── app.js              # All JavaScript functionality
@@ -120,11 +124,11 @@ ticketting-site/
 1. **Browse Events**: Visit the Explore page to discover events
 2. **Search & Filter**: Use search bar and filter buttons to find specific events
 3. **View Details**: Click on any event to see full details
-4. **Purchase Tickets**:
-   - Go to the ticket page
-   - Select ticket tier and quantity
-   - Enter payment details
-   - Complete purchase
+3. **Purchase Tickets**:
+   - Open an event and select Book Now (or add it from the catalog)
+   - Review and adjust tickets in the cart
+   - Enter billing details and choose a demo payment method
+   - Complete the simulated order and view tickets in My Tickets
 
 #### As an Event Manager:
 
@@ -165,12 +169,16 @@ The platform includes 8 sample events:
 - Category filtering
 - Personalized recommendations
 
-### ticket.html - Checkout
+### cart.html and ticket.html - Cart and Billing
 
-- Ticket selection
-- Payment information
-- Order review
-- Purchase confirmation
+- Review, adjust, or remove cart items
+- Enter billing details and choose card or mobile money demo validation
+- Submit a simulated order; no real payment is taken
+
+### events.html and upcoming-events.html - Events and My Tickets
+
+- Browse and filter the event catalog
+- View previously completed demo orders in the ticket wallet
 
 ### dashboard.html - Analytics
 
@@ -179,11 +187,16 @@ The platform includes 8 sample events:
 - Conversion analytics
 - Recent activity
 
-### upcoming-events.html - Event Listing
+### live-events.html - Upcoming/Past Event Listing
 
-- Full event catalog
-- Detailed event cards
-- Quick ticket purchase
+- Date-filtered upcoming and past lists
+- Event detail and booking links
+
+### create-event.html and ticket-tier-management.html - Organizer Flow
+
+- Save event details as a browser draft
+- Add and remove ticket tiers
+- Review and publish an event into the catalog
 
 ### info.html - Event Details
 
@@ -219,7 +232,7 @@ Edit CSS variables in `style.css`:
 Edit `eventsData` in `app.js`:
 
 ```javascript
-const eventsData = [
+let eventsData = [
   {
     id: 1,
     name: "Event Name",
@@ -238,14 +251,14 @@ Modify gradient backgrounds in `app.js` event data:
 image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
 ```
 
-## 🔐 Security Features
+## 🧪 Demo Validation
 
 - Form validation for all inputs
 - Card number validation
 - Expiry date validation
 - CVV validation
-- Input sanitization
-- Secure checkout process
+- Basic client-side validation and output escaping
+- Simulated checkout only; this project does not securely process payments or store card details
 
 ## 📱 Browser Support
 

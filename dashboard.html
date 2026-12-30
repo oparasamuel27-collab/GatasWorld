@@ -16,7 +16,7 @@
         <i class="fa-solid fa-bars"></i>
       </button>
       <h1>Dashboard Overview</h1>
-      <button class="dashboard-avatar" aria-label="Profile" onclick="navigateTo('ticket.html')">
+      <button class="dashboard-avatar" aria-label="Profile" onclick="navigateTo('dashboard.html')">
         <i class="fa-solid fa-globe"></i>
       </button>
     </header>
@@ -56,10 +56,10 @@
       <section class="dashboard-active-section" aria-labelledby="dashboard-active-title">
         <div class="dashboard-section-heading">
           <h2 id="dashboard-active-title">Active Events</h2>
-          <a href="upcoming-events.html">View All <i class="fa-solid fa-angle-right"></i></a>
+          <a href="events.html">View All <i class="fa-solid fa-angle-right"></i></a>
         </div>
         <div id="activeEventsContainer" class="dashboard-event-list"></div>
-        <button class="dashboard-host-card" onclick="navigateTo('ticket-tier-management.html')">
+        <button class="dashboard-host-card" onclick="navigateTo('create-event.html')">
           <span class="dashboard-host-plus"><i class="fa-solid fa-plus"></i></span>
           <span>Host New Event</span>
           <small>Reach thousands of attendees in<br /> minutes.</small>
@@ -96,7 +96,7 @@
           <span><i class="fa-solid fa-gear"></i> Preferences</span>
           <i class="fa-solid fa-angle-right"></i>
         </button>
-        <button class="dashboard-create-event" onclick="navigateTo('ticket-tier-management.html')">
+        <button class="dashboard-create-event" onclick="navigateTo('create-event.html')">
           <i class="fa-solid fa-circle-plus"></i> Create Event
         </button>
       </section>
@@ -106,13 +106,13 @@
       <button class="is-current" onclick="navigateTo('index.html')">
         <i class="fa-solid fa-grip"></i><span>EXPLORE</span><i class="dashboard-nav-dot"></i>
       </button>
-      <button onclick="navigateTo('ticket.html')">
+      <button onclick="navigateTo('upcoming-events.html')">
         <i class="fa-solid fa-ticket"></i><span>TICKETS</span>
       </button>
-      <button onclick="navigateTo('ticket-tier-management.html')">
+      <button onclick="navigateTo('create-event.html')">
         <i class="fa-solid fa-circle-plus"></i><span>CREATE</span>
       </button>
-      <button onclick="navigateTo('ticket.html')">
+      <button onclick="navigateTo('dashboard.html')">
         <i class="fa-solid fa-user"></i><span>PROFILE</span>
       </button>
     </nav>
