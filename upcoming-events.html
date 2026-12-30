@@ -3,105 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gatas World - Events</title>
+    <title>Gatas World - Tickets</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!-- Header -->
-    <div class="header-top">
-      <div class="logo">🎵 Gatas World</div>
-      <div class="nav-buttons">
-        <button onclick="navigateTo('index.html')">Explore</button>
-        <button onclick="navigateTo('upcoming-events.html')">Events</button>
-        <button onclick="navigateTo('dashboard.html')">Dashboard</button>
-        <button onclick="navigateTo('ticket.html')">My Tickets</button>
-        <button onclick="navigateTo('services.html')">Services</button>
-      </div>
-    </div>
+  <body class="upcoming-page">
+    <header class="explore-topbar upcoming-topbar">
+      <button class="explore-menu" aria-label="Open dashboard" onclick="navigateTo('dashboard.html')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a class="explore-brand" href="index.html">Gatas World</a>
+      <button class="explore-avatar" aria-label="Open profile" onclick="navigateTo('dashboard.html')">
+        <img src="img/images.jpg" alt="Profile" />
+      </button>
+    </header>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <!-- Header with tabs -->
-      <div
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 30px;
-        "
-      >
-        <div>
-          <button
-            class="filter-btn active"
-            style="background-color: var(--primary-color); color: white"
-          >
-            Upcoming
-          </button>
-          <button
-            class="filter-btn"
-            onclick="showPastEvents()"
-            style="margin-left: 10px"
-          >
-            Past Events
-          </button>
+    <main class="upcoming-content">
+      <nav class="upcoming-tabs" aria-label="Ticket history">
+        <button class="upcoming-tab is-active" id="upcomingTab" onclick="showUpcomingEvents(event)">Upcoming</button>
+        <button class="upcoming-tab" id="pastEventsTab" onclick="showPastEvents(event)">Past Events</button>
+      </nav>
+
+      <section id="eventsListContainer" class="upcoming-events-content" aria-live="polite">
+        <!-- Ticket wallet and upcoming events are populated by app.js -->
+      </section>
+
+      <section class="marketplace-promo">
+        <div class="marketplace-promo-heading">
+          <span><i class="fa-solid fa-ticket"></i></span>
+          <div>
+            <h2>Need more?</h2>
+            <p>Explore exclusive event access</p>
+          </div>
         </div>
-      </div>
+        <button onclick="navigateTo('services.html')">Browse Marketplace</button>
+      </section>
+    </main>
 
-      <!-- Event List -->
-      <div
-        id="eventsListContainer"
-        style="display: flex; flex-direction: column; gap: 20px"
-      >
-        <!-- Events will be populated by JavaScript -->
-      </div>
-    </div>
-
-    <!-- Footer Navigation -->
-    <div
-      style="
-        display: flex;
-        justify-content: space-around;
-        padding: 20px;
-        background-color: var(--card-bg);
-        margin-top: 30px;
-      "
-    >
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('index.html')"
-      >
-        <i class="fas fa-compass" style="font-size: 20px"></i>
-        <p>EXPLORE</p>
-      </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('upcoming-events.html')"
-      >
-        <i
-          class="fas fa-ticket"
-          style="font-size: 20px; color: var(--primary-color)"
-        ></i>
-        <p>TICKETS</p>
-      </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('dashboard.html')"
-      >
-        <i class="fas fa-chart-bar" style="font-size: 20px"></i>
-        <p>DASHBOARD</p>
-      </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('ticket.html')"
-      >
-        <i class="fas fa-user-circle" style="font-size: 20px"></i>
-        <p>PROFILE</p>
-      </div>
-    </div>
+    <nav class="explore-bottom-nav upcoming-bottom-nav" aria-label="Main navigation">
+      <button onclick="navigateTo('index.html')">
+        <i class="fa-solid fa-compass"></i><span>EXPLORE</span>
+      </button>
+      <button class="is-current" onclick="navigateTo('upcoming-events.html')">
+        <i class="fa-solid fa-ticket"></i><span>TICKETS</span><i class="explore-nav-dot"></i>
+      </button>
+      <button onclick="navigateTo('ticket-tier-management.html')">
+        <i class="fa-solid fa-circle-plus"></i><span>CREATE</span>
+      </button>
+      <button onclick="navigateTo('dashboard.html')">
+        <i class="fa-solid fa-user"></i><span>PROFILE</span>
+      </button>
+    </nav>
 
     <script src="app.js"></script>
   </body>

@@ -10,241 +10,90 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <!-- Header -->
-    <div class="header-top">
-      <div>
-        <button class="back-button" onclick="history.back()">
-          <i class="fas fa-arrow-left"></i>
-        </button>
-        <span style="margin-left: 10px; font-size: 18px; font-weight: 600"
-          >Gatas World</span
-        >
-      </div>
-      <div class="nav-buttons">
-        <button onclick="navigateTo('index.html')">Explore</button>
-        <button onclick="navigateTo('upcoming-events.html')">Events</button>
-        <button onclick="navigateTo('dashboard.html')">Dashboard</button>
-        <button onclick="navigateTo('ticket.html')">My Tickets</button>
-        <button onclick="navigateTo('services.html')">Services</button>
-      </div>
-      <div style="text-align: right">
-        <img
-          src="img/images.jpg"
-          alt="Profile"
-          style="width: 40px; height: 40px; border-radius: 50%"
-        />
-      </div>
-    </div>
+  <body class="event-info-page">
+    <header class="event-info-header">
+      <button type="button" aria-label="Go back" onclick="history.back()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <span>Gatas World</span>
+      <button class="event-info-avatar" type="button" aria-label="Open dashboard" onclick="navigateTo('dashboard.html')">
+        <img src="img/images.jpg" alt="Profile" />
+      </button>
+    </header>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <!-- Event Detail -->
-      <div class="event-detail">
-        <!-- Event Image -->
-        <div class="event-detail-image"></div>
-
-        <!-- Event Content -->
-        <div class="event-detail-content">
-          <!-- Event Badge -->
-          <div style="display: flex; gap: 10px; margin-bottom: 20px">
-            <span
-              class="event-badge"
-              style="background-color: var(--accent-color)"
-              >AFRO-FUSION</span
-            >
-            <span
-              class="event-badge"
-              style="background-color: var(--primary-color)"
-              >LIVE EVENT</span
-            >
-          </div>
-
-          <!-- Event Title -->
-          <h1 class="event-title">Vibrant Echoes: The Fusion Fest</h1>
-
-          <!-- Event Meta Information -->
-          <div class="event-meta">
-            <div class="meta-item">
-              <i class="fas fa-calendar"></i>
-              <div>
-                <label>Date</label>
-                <p id="eventDate">Dec 24, 2024</p>
-              </div>
-            </div>
-            <div class="meta-item">
-              <i class="fas fa-clock"></i>
-              <div>
-                <label>Starts</label>
-                <p id="eventTime">6:00 PM</p>
-              </div>
-            </div>
-            <div class="meta-item">
-              <i class="fas fa-map-marker-alt"></i>
-              <div>
-                <label>Location</label>
-                <p id="eventLocation">Emerald Gardens Arena</p>
-              </div>
-            </div>
-            <div class="meta-item">
-              <i class="fas fa-money-bill"></i>
-              <div>
-                <label>Starting From</label>
-                <p
-                  id="eventPrice"
-                  style="color: var(--primary-color); font-size: 18px"
-                >
-                  $45
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- View on Map -->
-          <button class="btn-secondary" style="width: 100%; margin-top: 10px">
-            <i class="fas fa-map"></i> View on Map
-          </button>
-
-          <!-- About Event -->
-          <div class="event-description">
-            <h3 style="margin-bottom: 15px">About the Event</h3>
-            <p>
-              Experience the ultimate convergence of rhythms where traditional
-              African beats meet contemporary electronic soundscapes. Vibrant
-              Echoes brings together the continent's most progressive artists
-              for one night of pure sonic exploration.
-            </p>
-            <p style="margin-top: 10px">
-              Join us for a sensory journey featuring immersive art
-              installations, premium mixology, and a lineup that defies genres.
-              This isn't just a festival; it's a movement.
-            </p>
-          </div>
-
-          <!-- The Lineup -->
-          <div class="lineup">
-            <h3>The Lineup - 12 Artists</h3>
-            <div class="artist-grid">
-              <div class="artist-item">
-                <div class="artist-image"></div>
-                <div class="artist-name">
-                  Burna Boy<br /><small
-                    style="font-size: 11px; color: var(--text-gray)"
-                    >HEADLINER</small
-                  >
-                </div>
-              </div>
-              <div class="artist-item">
-                <div
-                  class="artist-image"
-                  style="
-                    background: linear-gradient(
-                      135deg,
-                      #f093fb 0%,
-                      #f5576c 100%
-                    );
-                  "
-                ></div>
-                <div class="artist-name">Tems</div>
-              </div>
-              <div class="artist-item">
-                <div
-                  class="artist-image"
-                  style="
-                    background: linear-gradient(
-                      135deg,
-                      #4facfe 0%,
-                      #00f2fe 100%
-                    );
-                  "
-                ></div>
-                <div class="artist-name">Sarkodie</div>
-              </div>
-              <div class="artist-item">
-                <div
-                  class="artist-image"
-                  style="
-                    background: linear-gradient(
-                      135deg,
-                      #fa709a 0%,
-                      #fee140 100%
-                    );
-                  "
-                ></div>
-                <div class="artist-name">Black Sherif</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Location Section -->
-          <h3 style="margin: 30px 0 15px">Location</h3>
-          <div class="location-map">
-            <p>Interactive Map - Emerald Gardens Arena, Victoria Island</p>
-          </div>
-
-          <!-- About Organizer -->
-          <h3 style="margin: 30px 0 15px">About the Organizer</h3>
-          <div class="organizer-card">
-            <div class="organizer-image"></div>
-            <div class="organizer-info">
-              <h4>Gatas Events</h4>
-              <p>Premier Event Management</p>
-              <button
-                class="btn-secondary"
-                style="margin-top: 5px; padding: 5px 10px; font-size: 12px"
-              >
-                Follow Organizer
-              </button>
-            </div>
-          </div>
-
-          <!-- Book Button -->
-          <button class="btn-book-large" onclick="navigateTo('ticket.html')">
-            <i class="fas fa-ticket-alt"></i> Book Now
-          </button>
+    <main class="event-info-content">
+      <section class="event-info-hero" id="eventInfoHero">
+        <div class="event-info-hero-art" aria-hidden="true"></div>
+        <div class="event-info-hero-copy">
+          <span class="event-info-badge" id="eventInfoBadge">AFRO-FUSION <i>•</i> LIVE EVENT</span>
+          <h1 id="eventInfoTitle">Vibrant Echoes:<br />The Fusion Fest</h1>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Footer Navigation -->
-    <div
-      style="
-        display: flex;
-        justify-content: space-around;
-        padding: 20px;
-        background-color: var(--card-bg);
-        margin-top: 30px;
-      "
-    >
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('index.html')"
-      >
-        <i class="fas fa-compass" style="font-size: 20px"></i>
-        <p>EXPLORE</p>
+      <section class="event-info-summary" aria-label="Event date and time">
+        <div>
+          <span><i class="fa-regular fa-calendar"></i> Date</span>
+          <strong id="eventDate">Dec 24, 2024</strong>
+        </div>
+        <i class="event-summary-divider"></i>
+        <div>
+          <span><i class="fa-solid fa-clock"></i> Starts</span>
+          <strong id="eventTime">6:00 PM</strong>
+        </div>
+      </section>
+
+      <section class="event-info-location" aria-label="Event location">
+        <span class="event-location-icon"><i class="fa-solid fa-location-dot"></i></span>
+        <div>
+          <p id="eventLocation">Emerald Gardens Arena</p>
+          <span id="eventLocationRegion">Victoria Island, Lagos, NG</span>
+          <a id="eventMapLink" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+            View on Map <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="event-lineup" aria-labelledby="eventLineupTitle">
+        <div class="event-info-section-heading">
+          <h2 id="eventLineupTitle">The Lineup</h2>
+          <span id="eventArtistCount">12 Artists</span>
+        </div>
+        <div class="event-artist-grid" id="eventArtistGrid"></div>
+      </section>
+
+      <section class="event-about" aria-labelledby="eventAboutTitle">
+        <h2 id="eventAboutTitle">About the Event</h2>
+        <p id="eventDescriptionPrimary">Experience the ultimate convergence of rhythms where traditional African beats meet contemporary electronic soundscapes. Vibrant Echoes brings together the continent's most progressive artists for one night of pure sonic exploration.</p>
+        <p id="eventDescriptionSecondary">Join us for a sensory journey featuring immersive art installations, premium mixology, and a lineup that defies genres. This isn't just a festival; it's a movement.</p>
+      </section>
+
+      <section class="event-map-section" aria-labelledby="eventMapTitle">
+        <h2 id="eventMapTitle">Location</h2>
+        <div class="event-map-art" role="img" aria-label="Map showing event location">
+          <span class="event-map-pin"><i class="fa-solid fa-location-dot"></i></span>
+        </div>
+      </section>
+
+      <section class="event-organizer-section" aria-labelledby="eventOrganizerTitle">
+        <h2 id="eventOrganizerTitle">About the Organizer</h2>
+        <div class="event-organizer-card">
+          <span class="event-organizer-avatar"><i class="fa-solid fa-user"></i></span>
+          <div class="event-organizer-info">
+            <h3>Gatas Events <i class="fa-solid fa-circle-check"></i></h3>
+            <p>Premier Event Management</p>
+            <button type="button" id="followOrganizerButton" onclick="toggleOrganizerFollow()">Follow Organizer</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="event-booking-bar">
+      <div>
+        <span>TOTAL PRICE</span>
+        <strong id="eventBookingPrice">$45.00 <small>/person</small></strong>
       </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('upcoming-events.html')"
-      >
-        <i class="fas fa-ticket" style="font-size: 20px"></i>
-        <p>TICKETS</p>
-      </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('dashboard.html')"
-      >
-        <i class="fas fa-chart-bar" style="font-size: 20px"></i>
-        <p>DASHBOARD</p>
-      </div>
-      <div
-        style="text-align: center; cursor: pointer"
-        onclick="navigateTo('ticket.html')"
-      >
-        <i class="fas fa-user-circle" style="font-size: 20px"></i>
-        <p>PROFILE</p>
-      </div>
-    </div>
+      <button type="button" onclick="bookSelectedEvent()">Book Now <i class="fa-solid fa-arrow-right"></i></button>
+    </footer>
 
     <script src="app.js"></script>
   </body>

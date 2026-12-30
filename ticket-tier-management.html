@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatas World - Ticket Tier Management</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="create-event-page">
+    <header class="create-event-header">
+      <button class="create-close" aria-label="Close event editor" onclick="navigateTo('dashboard.html')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h1>Gatas World</h1>
+      <span class="create-draft-label">Draft</span>
+      <button class="create-avatar" aria-label="Organizer profile" onclick="navigateTo('dashboard.html')">
+        <img src="img/images.jpg" alt="Organizer profile" />
+      </button>
+    </header>
+
+    <main class="create-event-content">
+      <nav class="create-steps" aria-label="Event creation steps">
+        <button class="create-step is-complete" type="button" onclick="setCreateEventStep(1)">
+          <span><i class="fa-solid fa-check"></i></span><small>INFO</small>
+        </button>
+        <i class="create-step-line"></i>
+        <button class="create-step is-current" type="button" onclick="setCreateEventStep(2)">
+          <span>2</span><small>TICKETS</small>
+        </button>
+        <i class="create-step-line is-muted"></i>
+        <button class="create-step" type="button" onclick="setCreateEventStep(3)">
+          <span>3</span><small>MEDIA</small>
+        </button>
+        <i class="create-step-line is-muted"></i>
+        <button class="create-step" type="button" onclick="setCreateEventStep(4)">
+          <span>4</span><small>REVIEW</small>
+        </button>
+      </nav>
+
+      <section class="tier-management" aria-labelledby="tier-management-title">
+        <h2 id="tier-management-title">Ticket Tier Management</h2>
+        <p>Define how your guests will experience the event.</p>
+
+        <div class="event-tier-list" id="eventTierList">
+          <article class="event-tier-card">
+            <div class="event-tier-badge"><i class="fa-solid fa-certificate"></i> EARLY BIRD</div>
+            <button type="button" class="event-tier-delete" aria-label="Remove General Admission tier" onclick="removeEventTier(this)">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <h3>General Admission</h3>
+            <p>Includes standard entry and access to all public zones.</p>
+            <div class="event-tier-meta">
+              <div><small>PRICE</small><strong>₦15,000</strong></div>
+              <div><small>AVAILABLE</small><strong>250 Tickets</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="event-add-tier" onclick="addEventTier()">
+          <span><i class="fa-solid fa-plus"></i></span>
+          <strong>Add New Tier</strong>
+          <small>Create VIP or Backstage access</small>
+        </button>
+
+        <form class="event-tier-form" id="eventTierForm" onsubmit="saveEventDraft(event)">
+          <label for="tierName">Tier Name</label>
+          <input id="tierName" name="tierName" type="text" value="VIP Lounge Access" required />
+
+          <label for="tierPrice">Price (NGN)</label>
+          <input id="tierPrice" name="tierPrice" type="number" min="0" value="45000" required />
+
+          <label for="tierQuantity">Quantity Available</label>
+          <input id="tierQuantity" name="tierQuantity" type="number" min="1" value="50" required />
+
+          <label for="salesStart">Sales Start Date</label>
+          <input id="salesStart" name="salesStart" type="datetime-local" />
+
+          <label for="tierPerks">Inclusions &amp; Perks</label>
+          <textarea id="tierPerks" name="tierPerks" rows="3" placeholder="e.g. Free drink, Dedicated entrance, Table service..."></textarea>
+        </form>
+      </section>
+
+      <section class="event-media-section" aria-labelledby="event-media-title">
+        <h2 id="event-media-title">Event Media</h2>
+        <p>High-quality visuals increase conversion by<br /> up to 40%.</p>
+        <div class="event-hero-preview" id="eventHeroPreview">
+          <div class="event-hero-preview-art" aria-hidden="true"></div>
+          <span>HERO IMAGE</span>
+          <strong id="eventHeroTitle">Summer Groove Festival 2024</strong>
+          <button type="button" class="event-edit-image" aria-label="Edit hero image" onclick="document.getElementById('heroImageInput').click()">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <input id="heroImageInput" class="visually-hidden" type="file" accept="image/*" onchange="previewEventImage(event, 'eventHeroPreview')" />
+        </div>
+        <button type="button" class="event-gallery-upload" onclick="document.getElementById('galleryImageInput').click()">
+          <i class="fa-solid fa-camera"></i>
+          <strong>Add Gallery</strong>
+          <small>Upload up to 5 more event photos</small>
+        </button>
+        <input id="galleryImageInput" class="visually-hidden" type="file" accept="image/*" multiple onchange="updateGalleryUpload(event)" />
+      </section>
+    </main>
+
+    <button class="create-help-button" aria-label="Help" onclick="showCreateEventHelp()"><i class="fa-solid fa-question"></i></button>
+
+    <footer class="create-event-footer">
+      <button type="button" class="create-back-button" onclick="navigateTo('dashboard.html')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button type="button" class="create-continue-button" onclick="continueToEventReview()">Continue to Review <i class="fa-solid fa-arrow-right"></i></button>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
